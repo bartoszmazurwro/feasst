@@ -2,7 +2,7 @@ cmake_minimum_required (VERSION 3.5)
 project (FEASST)
 set (CMAKE_CXX_STANDARD 14)
 cmake_policy(SET CMP0042 NEW) # removes warning about macosx_rpath
-set(FEASST_VERSION 0.25.19)
+set(FEASST_VERSION 0.25.21)
 
 # set path to XDR if using xtc plugin
 set(XDRFILE_DIR "$ENV{HOME}/software/xdrfile-1.1b/build")
@@ -14,7 +14,7 @@ option(USE_OPENMP "Use OpenMP" ON)
 option(USE_SPHINX "Use SPHINX for documentation" OFF)
 option(USE_GCOV "Use Coverage" OFF)
 option(USE_FFTW "Use FFTW" OFF)
-option(USE_PYBIND11 "Use PYBIND11" OFF)
+option(USE_PYBIND11 "Use PYBIND11" ON)
 option(USE_PIP "Use PIP" ON)
 option(USE_MPI "Use MPI" OFF)
 option(USE_HEADER_CHECK "Use stand-alone header check (requires cleanup)" OFF)
@@ -42,7 +42,7 @@ if (NOT FEASST_PLUGINS)
   #set(FEASST_PLUGINS "threads;utils;math;configuration")
   #set(FEASST_PLUGINS "threads;utils;math;configuration;system")
   #set(FEASST_PLUGINS "threads;utils;math;configuration;system;opt_lj;steppers;models;monte_carlo;actions")
-  set(FEASST_PLUGINS "threads;utils;math;configuration;system;opt_lj;steppers;monte_carlo;actions;models;mayer;patch;example;shape;confinement;chain;flat_histogram;charge;morph;cluster;prefetch;egce;beta_expanded;aniso;gibbs;model_expanded;server")
+  set(FEASST_PLUGINS "threads;utils;math;configuration;system;opt_lj;steppers;monte_carlo;actions;models;mayer;patch;example;shape;confinement;chain;flat_histogram;charge;morph;cluster;prefetch;egce;beta_expanded;aniso;gibbs;model_expanded;server;rxvb")
 else()
   # Note: "cmake -DEV=ON" must be enabled if FEASST_PLUGINS are changed in order to update feasst.h
   set(EV ON)
@@ -378,6 +378,12 @@ if (${_index} GREATER -1)
   target_link_libraries(feasstserver feasstmonte_carlo)
 endif()
 
+# rxvb
+list (FIND FEASST_PLUGINS "rxvb" _index)
+if (${_index} GREATER -1)
+  target_link_libraries(feasstrxvb feasstcluster feasstmorph)
+endif()
+
 # mpi
 list (FIND FEASST_PLUGINS "mpi" _index)
 if (${_index} GREATER -1)
@@ -599,6 +605,7 @@ target_link_libraries(feasstlib INTERFACE ${EXTRA_LIBS})
 if (USE_PIP)
   # do nothing
 else (USE_PIP)
+  set(USE_PYBIND11 OFF)
   set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}")
 endif (USE_PIP)
 

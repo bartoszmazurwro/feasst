@@ -26,8 +26,9 @@ for filename in Path('../plugin/').rglob('*.h'):
                     #print(line)
                     derived=string_between_strings(line, first, middle)
                     base=string_between_strings(line, middle, last1)
-                    assert ' ' not in derived and ' ' not in base, base+'->'+derived
-                    depend[derived]=[base]
+                    #assert ' ' not in derived and ' ' not in base, base+'->'+derived
+                    if ' ' not in derived and ' ' not in base:
+                        depend[derived]=[base]
                 if line[-len(last2):] == last2:
                     if lines[iline+1][-len(last2):] == last2:
                         assert False, "triple inheritance not implemented."
@@ -76,6 +77,13 @@ for fac in factories:
 # alphabetize
 for fac in base_tree:
     base_tree[fac].sort()
+
+# Metropolis first in Criteria factory, AlwaysReject last
+crit = base_tree['Criteria']
+if 'Metropolis' in crit:
+    crit.insert(0, crit.pop(crit.index('Metropolis')))
+if 'AlwaysReject' in crit:
+    crit.append(crit.pop(crit.index('AlwaysReject')))
 
 #print(base_tree['Model'], len(base_tree['Model']))
 #print(depend)

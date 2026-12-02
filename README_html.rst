@@ -6,7 +6,7 @@ The Free Energy and Advanced Sampling Simulation Toolkit (FEASST) is a free and 
 New users can start with the `website <https://pages.nist.gov/feasst/>`_ (`DOI <https://doi.org/10.18434/M3S095>`_), `manuscript <https://doi.org/10.1063/5.0224283>`_, `GitHub discussion <https://github.com/usnistgov/feasst/discussions>`_ and a `five minute video <https://www.nist.gov/video/how-use-feasst-0255-monte-carlo-molecular-simulation-software>`_.
 Support FEASST with a `GitHub <https://github.com/usnistgov/feasst>`_ star or `manuscript <https://doi.org/10.1063/5.0224283>`_ citation!
 
-Features in version 0.25.19
+Features in version 0.25.21
 ================================================================================
 
 .. image:: dev/sphinx/feasst.png
@@ -49,7 +49,7 @@ Quickstart
 
 .. code-block:: bash
 
-    sudo apt install g++ cmake python3-venv               # C++, CMake and Python3
+    sudo apt install g++ cmake python3-dev python3-venv   # C++, CMake and Python3
     python3 -m venv feasst; source ~/feasst/bin/activate  # or use existing env/conda
     CMAKE_BUILD_PARALLEL_LEVEL=8 pip3 install feasst      # install
     feasst-menu                                           # interactive tutorial
@@ -87,7 +87,7 @@ Run with BASH/etc:
     TrialTranslate weight=1 tunable_param=2
     Tune
     CheckEnergy trials_per_update=$tpc decimal_places=8
-    Log trials_per_write=$tpc output_file=lj_eq.csv
+    Log trials_per_write=$tpc output_file=lj_eq.csv format=vertical
     Run until_num_particles=$num_particles particle_type=lj Trial=TrialAdd weight=2
     Run num_trials=1e5
     Remove name=Tune,Log
@@ -117,14 +117,6 @@ Run with script.txt and BASH/etc:
 
 Python Module
 =======================
-
-Install with BASH/etc:
-
-.. code-block:: bash
-
-    sudo apt install g++ cmake python3-dev python3-venv
-    python3 -m venv feasst; source ~/feasst/bin/activate
-    CMAKE_BUILD_PARALLEL_LEVEL=8 CMAKE_ARGS="-DUSE_PYBIND11=ON" pip install feasst
 
 Run in Python:
 
@@ -183,9 +175,9 @@ FEASST requires C++14 and `CMake <https://cmake.org/>`_, and is compiled with th
 
     # [apt/yum/dnf/brew] install g++ cmake curl tar. On HPC, try "module avail/load"
     cd $HOME # replace this with your preference throughout
-    curl -OL https://github.com/usnistgov/feasst/archive/refs/tags/v0.25.19.tar.gz # download
-    tar -xf v0.25.19.tar.gz           # uncompress
-    mkdir feasst-0.25.19/build; cd $_ # out-of-source build
+    curl -OL https://github.com/usnistgov/feasst/archive/refs/tags/v0.25.21.tar.gz # download
+    tar -xf v0.25.21.tar.gz           # uncompress
+    mkdir feasst-0.25.21/build; cd $_ # out-of-source build
     cmake -DUSE_PIP=OFF ..            # find prerequisites
     make install -j 4                 # compile on 4 threads
     # Optional Python packages used in tutorials. Virtual environment recommended:
@@ -198,7 +190,7 @@ Input a text file to the compiled executable.
 
 .. code-block:: bash
 
-    $HOME/feasst-0.25.19/build/bin/fst < $HOME/feasst-0.25.19/tutorial/example.txt
+    $HOME/feasst-0.25.21/build/bin/fst < $HOME/feasst-0.25.21/tutorial/example.txt
 
 How to learn more
 ===============================================

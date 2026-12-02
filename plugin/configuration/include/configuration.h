@@ -76,7 +76,7 @@ class Configuration {
       "[parameter] [site type name 1] [site type name 2] [value]"
       This file can be used to override the otherwise default Lorentz-Berthelot
       combining rules.
-      Mixing is always symmetric (e.g., params[i][j] == param[j][i]).
+      Combining is always symmetric (e.g., params[i][j] == param[j][i]).
       Comment lines beginning with the '#' character are ignored.
     - [parameter]: optionally set the [parameter] of all types to this value.
       The "[parameter]" is to be substituted for epsilon, sigma, cutoff, etc.
@@ -165,6 +165,9 @@ class Configuration {
 
   /// Return the model parameters (e.g., sigma, epsilon, etc).
   const ModelParams& model_params() const;
+
+  // Return the ModelParams (developers only)
+  ModelParams * get_model_params();
 
   /// Modify model parameter of a given site type and name to value.
   void set_model_param(const std::string name,

@@ -93,8 +93,7 @@ class ParticleFactory {
   void remove(const int particle_index);
 
   /// Return particle by index.
-  const Particle& particle(const int particle_index) const {
-    return particles_[particle_index]; }
+  const Particle& particle(const int particle_index) const;
 
   /// Return particles.
   const std::vector<Particle>& particles() const { return particles_; }
@@ -167,6 +166,9 @@ class ParticleFactory {
 
   /// Return the model parameters.
   const ModelParams& model_params() const;
+
+  // Return the ModelParams (developers only)
+  ModelParams * get_model_params() { return model_params_.get(); }
 
   /// Add a custom type of model parameter.
   void add(const std::shared_ptr<ModelParam> param);

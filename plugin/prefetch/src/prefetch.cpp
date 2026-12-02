@@ -449,11 +449,10 @@ void Prefetch::attempt_(
       // simultaneously
       #ifdef DEBUG_SERIAL_MODE_5324634
       }
+      #endif
+
       #pragma omp critical
       {
-      #else
-      {
-      #endif
       for (int im = 0;
            im < std::min(num_threads_, first_thread_accepted + 1);
            ++im) {
@@ -586,6 +585,14 @@ void Prefetch::run_until_file_exists(const std::string& file_name,
     WARN("run_until_file is not implemented efficiently with Prefetch.");
   }
   MonteCarlo::run_until_file_exists(file_name, trials_per_file_check);
+}
+
+void Prefetch::run_until_volume(const double volume,
+    const int configuration_index) {
+  if (volume > 0) {
+    WARN("run_until_volume is not implemented efficiently with Prefetch.");
+  }
+  MonteCarlo::run_until_volume(volume, configuration_index);
 }
 
 void Prefetch::serialize(std::ostream& ostr) const {

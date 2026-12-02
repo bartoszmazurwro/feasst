@@ -123,6 +123,7 @@
 #include "example/include/model_param_example.h"
 #include "configuration/include/group.h"
 #include "actions/include/record.h"
+#include "actions/include/wait.h"
 #include "actions/include/write_model_params.h"
 #include "actions/include/remove_trial.h"
 #include "actions/include/run.h"
@@ -397,18 +398,25 @@
 #include "aniso/include/anisotropic.h"
 #include "aniso/include/model_recursive_table.h"
 #include "aniso/include/backmap.h"
+#include "aniso/include/combine_parallel_files.h"
 #include "aniso/include/visit_model_inner_table.h"
 #include "aniso/include/recursive_table.h"
 #include "aniso/include/visit_model_inner_nn.h"
-#include "aniso/include/build_recursive_table.h"
 #include "aniso/include/rotator.h"
 #include "aniso/include/tabulate_two_rigid_body_3D.h"
+#include "aniso/include/build_recursive_table.h"
 #include "beta_expanded/include/trial_beta.h"
 #include "beta_expanded/include/perturb_beta.h"
 #include "beta_expanded/include/macrostate_beta.h"
 #include "beta_expanded/include/select_nothing.h"
 #include "beta_expanded/include/compute_beta.h"
 #include "mayer/include/mayer_sampling.h"
+#include "rxvb/include/trial_swap_position.h"
+#include "rxvb/include/select_anchor.h"
+#include "rxvb/include/trial_rxvb.h"
+#include "rxvb/include/select_two_particles.h"
+#include "rxvb/include/compute_rxvb.h"
+#include "rxvb/include/perturb_swap_position.h"
 std::shared_ptr<feasst::ComputeBeta> __feasst__ComputeBeta = std::make_shared<feasst::ComputeBeta>();
 std::shared_ptr<feasst::TrialGrow> __feasst__TrialGrow = std::make_shared<feasst::TrialGrow>();
 std::shared_ptr<feasst::TrialParticlePivot> __feasst__TrialParticlePivot = std::make_shared<feasst::TrialParticlePivot>();
@@ -426,3 +434,4 @@ std::shared_ptr<feasst::ComputeGibbsParticleTransfer> __feasst__ComputeGibbsPart
 std::shared_ptr<feasst::MacrostateModel> __feasst__MacrostateModel = std::make_shared<feasst::MacrostateModel>();
 std::shared_ptr<feasst::Listen> __feasst__Listen = std::make_shared<feasst::Listen>();
 std::shared_ptr<feasst::Tune> __feasst__Tune = std::make_shared<feasst::Tune>();
+std::shared_ptr<feasst::ComputeRxVB> __feasst__ComputeRxVB = std::make_shared<feasst::ComputeRxVB>();
